@@ -1002,7 +1002,7 @@
   <body>
     <header class="app-header">
       <div class="brand">
-        <h1>Mitakaスクリプトエディタ <span>v0.3.1</span></h1>
+        <h1>Mitakaスクリプトエディタ <span>v0.3.2</span></h1>
         <p>札幌市青少年科学館 天文指導員 専用 Mitaka用スクリプト作成エディタ</p>
       </div>
       <div class="toolbar" aria-label="番組ファイルの操作"><button id="new">新規作成</button> <button id="save">JSON保存</button><button id="load">JSON読込</button> <button id="export" class="primary">MCD出力</button><button id="help">使い方</button></div>
@@ -1114,7 +1114,7 @@
           <li><strong>各種モード設定</strong>：モードの種類に対応する設定値を選んでください。時間刻みだけを変える場合は「時間刻み設定」も使えます。</li>
         </ul>
         <h3>字幕</h3>
-        <p>「字幕設定」はSetSubtitleで文字列と設定を指定します。ウィンドウキーはDefault、表示形式はWindow、上下・左右位置は0.0、表示スイッチはTrue、カラーはFFFFFF、文字サイズは0.0が初期値です。文字サイズは小数第1位まで指定でき、Mitakaの標準サイズは1.0です。チェックを外した項目のパラメータは出力しません（ウィンドウキーの省略時はDefault）。表示文字列は空欄も指定でき、100文字以内です。半角の括弧・カンマ・角括弧・スラッシュ・バックスラッシュ・改行は使用できません。コロンは文字列内で使用できます。</p>
+        <p>「字幕設定」はSetSubtitleで文字列と設定を指定します。ウィンドウキーはDefault、表示形式はWindow、上下・左右位置は0.0、表示スイッチはTrue、カラーはFFFFFF、文字サイズは1.0が初期値です。文字サイズは小数第1位まで指定でき、Mitakaの標準サイズは1.0です。チェックを外した項目のパラメータは出力しません（ウィンドウキーの省略時はDefault）。表示文字列は空欄も指定でき、100文字以内です。半角の括弧・カンマ・角括弧・スラッシュ・バックスラッシュ・改行は使用できません。コロンは文字列内で使用できます。</p>
         <p>表示形式が<code>Window</code>の場合、X・Yを両方<code>0.0</code>にすると、字幕は描画領域の下端付近に表示され、文字列の中央が左右中央に揃います。「左右位置（X・文字単位）」は正の値で右、負の値で左に移動します。「上下位置（Y・文字単位）」は正の値で下端から上に移動します。X・Yともに小数第1位まで指定できます。</p>
         <p>ObjectLabelを選んだ場合だけ対象天体キーの欄が現れます。字幕全体を表示するには「スイッチ個別設定」などでSUBTITLES_DISPをオンにしてください。字幕設定ブロックはこの全体スイッチを自動変更しません。</p>
         <p>「字幕削除」はDeleteSubtitleWindowsで1件だけ削除します。Defaultと番組内の「字幕設定」で指定したウィンドウキーをプルダウンで選べます。複数削除するときは複数ブロックを配置してください。キーは字幕設定ブロックより前にも選択できますが、実行順序に注意してください。</p>
@@ -1964,7 +1964,7 @@
         types.subtitle = {
           name: "字幕設定",
           group: "字幕",
-          defaults: { windowKey: "Default", text: "", subtitleType: "Window", x: 0.0, y: 0.0, display: "True", color: "FFFFFF", size: 0.0, objectKey: "PLNT_EARTH", ...Object.fromEntries(subtitleSettings.filter((field) => field.enableKey).map((field) => [field.enableKey, true])) },
+          defaults: { windowKey: "Default", text: "", subtitleType: "Window", x: 0.0, y: 0.0, display: "True", color: "FFFFFF", size: 1.0, objectKey: "PLNT_EARTH", ...Object.fromEntries(subtitleSettings.filter((field) => field.enableKey).map((field) => [field.enableKey, true])) },
           fields: [...subtitleSettings, ...subtitleSettings.filter((field) => field.enableKey).map((field) => ({ key: field.enableKey, label: "変更する", type: "checkbox", internal: true }))],
           help: "SetSubtitleで字幕を設定します。チェックを外した項目のパラメータは出力しません。WindowKeyを省略するとDefaultが対象です。Windowの字幕はX・Yが0のとき描画領域の下端付近の左右中央に表示され、Xを増やすと右へ、Yを増やすと上へ移動します。ObjectLabelでは対象天体キーを指定できます。字幕全体の表示には別途SUBTITLES_DISPをオンにしてください。",
         };
@@ -2539,13 +2539,13 @@
             name: "札幌の冬の星空とオリオン座",
             blocks: [
               {
-                id: "bmx8zz8yl_1",
+                id: "bmy4fw5bx_10",
                 type: "initialize",
                 data: {},
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_2",
+                id: "bmy4fw5bx_11",
                 type: "begin",
                 data: {
                   mode: "planetarium",
@@ -2554,72 +2554,15 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_3",
+                id: "bmy4fw5bx_12",
                 type: "switchSet",
                 data: {
-                  keys: [
-                    "SUN_DISP",
-                    "SUN_NAME",
-                    "SUN_GLARE",
-                    "PLANET_DISP",
-                    "PLANET_NAME",
-                    "PLANET_ORBIT",
-                    "PLANET_SELECT",
-                    "PLANET_DISP_BILLBOARD",
-                    "PLANET_CLOUD",
-                    "SATELLITE_DISP",
-                    "SATELLITE_NAME",
-                    "SATELLITE_ORBIT",
-                    "SATELLITE_SELECT",
-                    "MINOR_PLANET_DISP",
-                    "MINOR_PLANET_NAME",
-                    "MINOR_PLANET_ORBIT",
-                    "MINOR_PLANET_SELECT",
-                    "TNO_DISP",
-                    "TNO_NAME",
-                    "TNO_ORBIT",
-                    "TNO_SELECT",
-                    "OORT_CLOUD_DISP",
-                    "ISO_NAME",
-                    "ISO_ORBIT",
-                    "ISO_SELECT",
-                    "STAR_DISP",
-                    "STAR_NAME",
-                    "STAR_ORBIT",
-                    "STAR_SELECT",
-                    "OUR_GALAXY_DISP",
-                    "OUR_GALAXY_NAME",
-                    "SGR_A_ST_DISP",
-                    "GALACTIC_CENTER_BG_DISP",
-                    "GLOB_CLSTR_DISP",
-                    "NEARBY_GALAXY_DISP",
-                    "NEARBY_GALAXY_NAME",
-                    "NEARBY_GALAXY_SELECT",
-                    "DISTANT_GALAXY_DISP",
-                    "QSO_DISP",
-                    "SPACECRAFT_DISP",
-                    "SPACECRAFT_NAME",
-                    "SPACECRAFT_TRAJECTORY",
-                    "SPACECRAFT_SELECT",
-                    "ECLIPSE_DISP",
-                    "CONSTELLATION_SELECT_SPACE",
-                    "SCALE_CIRCLE_DISP",
-                    "GROUND_DISP",
-                    "DATE_DISP",
-                    "CALC_ABERRATION",
-                    "SURFACE_POINTER_DISP",
-                    "INFO_WINDOW_DISP",
-                    "HEAD_LIGHT",
-                    "ENABLE_SHADER",
-                    "ENABLE_BLACKOUT_SHORTCUT",
-                    "4D2U_LOGO_DISP",
-                    "ON_SCREEN_CREDITS_DISP",
-                  ],
+                  keys: ["SUN_DISP", "SUN_NAME", "SUN_GLARE", "PLANET_DISP", "PLANET_DISP_BILLBOARD", "PLANET_CLOUD", "SATELLITE_DISP", "SATELLITE_NAME", "SATELLITE_ORBIT", "SATELLITE_SELECT", "MINOR_PLANET_DISP", "MINOR_PLANET_NAME", "MINOR_PLANET_ORBIT", "MINOR_PLANET_SELECT", "TNO_DISP", "TNO_NAME", "TNO_ORBIT", "TNO_SELECT", "OORT_CLOUD_DISP", "ISO_NAME", "ISO_ORBIT", "ISO_SELECT", "STAR_DISP", "STAR_ORBIT", "SGR_A_ST_DISP", "GALACTIC_CENTER_BG_DISP", "GLOB_CLSTR_DISP", "OUR_GALAXY_DISP", "OUR_GALAXY_NAME", "NEARBY_GALAXY_DISP", "NEARBY_GALAXY_NAME", "NEARBY_GALAXY_SELECT", "DISTANT_GALAXY_DISP", "QSO_DISP", "SPACECRAFT_DISP", "SPACECRAFT_NAME", "SPACECRAFT_TRAJECTORY", "SPACECRAFT_SELECT", "ECLIPSE_DISP", "CONSTELLATION_SELECT_SPACE", "SCALE_CIRCLE_DISP", "GROUND_DISP", "DATE_DISP", "SUBTITLES_DISP", "CALC_ABERRATION", "4D2U_LOGO_DISP", "ON_SCREEN_CREDITS_DISP", "HEAD_LIGHT", "ENABLE_SHADER", "ENABLE_BLACKOUT_SHORTCUT"],
                 },
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_4",
+                id: "bmy4fw5bx_13",
                 type: "observer",
                 data: {
                   longitude: 141.355,
@@ -2628,7 +2571,7 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_5",
+                id: "bmy4fw5bx_14",
                 type: "datetime",
                 data: {
                   date: "2026-12-15",
@@ -2638,7 +2581,7 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_6",
+                id: "bmy4fw5bx_15",
                 type: "view",
                 data: {
                   azimuth: 140,
@@ -2651,12 +2594,12 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_7",
+                id: "bmy4fw5bx_16",
                 type: "display",
                 data: {
-                  lines: "on",
+                  lines: "off",
                   illustrations: "off",
-                  names: "on",
+                  names: "off",
                   ground: "on",
                   date: "on",
                   grid: "keep",
@@ -2666,7 +2609,7 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_8",
+                id: "bmy4fw5bx_17",
                 type: "selectConstellations",
                 data: {
                   scope: "selected",
@@ -2675,7 +2618,7 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_9",
+                id: "bmy4fw5bx_18",
                 type: "wait",
                 data: {
                   seconds: 8,
@@ -2683,7 +2626,7 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_a",
+                id: "bmy4fw5bx_19",
                 type: "transition",
                 data: {
                   seconds: 6,
@@ -2693,7 +2636,7 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_b",
+                id: "bmy4fw5bx_1a",
                 type: "view",
                 data: {
                   azimuth: 115,
@@ -2706,7 +2649,7 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_c",
+                id: "bmy4fw5bx_1b",
                 type: "wait",
                 data: {
                   seconds: 10,
@@ -2714,11 +2657,11 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_d",
+                id: "bmy4fw5bx_1c",
                 type: "display",
                 data: {
-                  lines: "keep",
-                  illustrations: "on",
+                  lines: "on",
+                  illustrations: "keep",
                   names: "keep",
                   ground: "keep",
                   date: "keep",
@@ -2729,20 +2672,50 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_e",
+                id: "bmy4g1wi2_1z",
+                type: "subtitle",
+                data: {
+                  windowKey: "Default",
+                  text: "オリオン座",
+                  subtitleType: "Window",
+                  x: 0,
+                  y: 3,
+                  display: "True",
+                  color: "FFFFFF",
+                  size: 1,
+                  objectKey: "PLNT_EARTH",
+                  changeWindowKey: true,
+                  changeX: true,
+                  changeY: true,
+                  changeColor: true,
+                  changeSize: true,
+                  changeType: true,
+                  changeDisplay: true,
+                  changeObjectKey: true,
+                },
+              },
+              {
+                id: "bmy4fw5bx_1d",
                 type: "keyWait",
                 data: {},
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_f",
+                id: "bmy4g56r9_20",
+                type: "deleteSubtitle",
+                data: {
+                  windowKey: "Default",
+                },
+              },
+              {
+                id: "bmy4fw5bx_1e",
                 type: "memo",
                 data: {
                   text: "ここから宇宙区間モード",
                 },
               },
               {
-                id: "bmx8zz8yl_g",
+                id: "bmy4fw5bx_1f",
                 type: "datetime",
                 data: {
                   date: "2024-10-05",
@@ -2752,7 +2725,7 @@
                 comment: "宇宙区間モード用固定日時",
               },
               {
-                id: "bmx8zz8yl_h",
+                id: "bmy4fw5bx_1g",
                 type: "switchChange",
                 data: {
                   group: "時刻",
@@ -2761,12 +2734,12 @@
                 },
               },
               {
-                id: "bmx8zz8yl_i",
+                id: "bmy4fw5bx_1h",
                 type: "landingTakeoff",
                 data: {},
               },
               {
-                id: "bmx8zz8yl_j",
+                id: "bmy4fw5bx_1i",
                 type: "spaceCamera",
                 data: {
                   changeOrientation: true,
@@ -2788,7 +2761,7 @@
                 comment: "地球上空",
               },
               {
-                id: "bmx8zz8yl_k",
+                id: "bmy4fw5bx_1j",
                 type: "transition",
                 data: {
                   seconds: 8,
@@ -2797,7 +2770,7 @@
                 },
               },
               {
-                id: "bmx8zz8yl_l",
+                id: "bmy4fw5by_1k",
                 type: "spaceCamera",
                 data: {
                   changeOrientation: true,
@@ -2819,12 +2792,12 @@
                 comment: "日本列島を俯瞰",
               },
               {
-                id: "bmx8zz8yl_m",
+                id: "bmy4fw5by_1l",
                 type: "keyWait",
                 data: {},
               },
               {
-                id: "bmx8zz8yl_n",
+                id: "bmy4fw5by_1m",
                 type: "transition",
                 data: {
                   seconds: 10,
@@ -2833,7 +2806,7 @@
                 },
               },
               {
-                id: "bmx8zz8yl_o",
+                id: "bmy4fw5by_1n",
                 type: "spaceCamera",
                 data: {
                   changeOrientation: true,
@@ -2855,7 +2828,7 @@
                 comment: "月軌道へ①",
               },
               {
-                id: "bmx8zz8yl_p",
+                id: "bmy4fw5by_1o",
                 type: "transition",
                 data: {
                   seconds: 8,
@@ -2864,7 +2837,7 @@
                 },
               },
               {
-                id: "bmx8zz8yl_q",
+                id: "bmy4fw5by_1p",
                 type: "spaceCamera",
                 data: {
                   changeOrientation: true,
@@ -2887,7 +2860,7 @@
                 comment: "月軌道へ②",
               },
               {
-                id: "bmx8zz8yl_r",
+                id: "bmy4fw5by_1q",
                 type: "target",
                 data: {
                   key: "SAT_E_MOON",
@@ -2895,12 +2868,12 @@
                 },
               },
               {
-                id: "bmx8zz8yl_s",
+                id: "bmy4fw5by_1r",
                 type: "keyWait",
                 data: {},
               },
               {
-                id: "bmx8zz8yl_t",
+                id: "bmy4fw5by_1s",
                 type: "transition",
                 data: {
                   seconds: 7,
@@ -2910,7 +2883,7 @@
                 comment: "",
               },
               {
-                id: "bmx8zz8yl_u",
+                id: "bmy4fw5by_1t",
                 type: "spaceCamera",
                 data: {
                   changeOrientation: true,
@@ -2932,24 +2905,24 @@
                 comment: "月へ",
               },
               {
-                id: "bmx8zz8yl_v",
+                id: "bmy4fw5by_1u",
                 type: "keyWait",
                 data: {},
               },
               {
-                id: "bmx8zz8yl_w",
+                id: "bmy4fw5by_1v",
                 type: "atExit",
                 data: {},
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_x",
+                id: "bmy4fw5by_1w",
                 type: "initialize",
                 data: {},
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_y",
+                id: "bmy4fw5by_1x",
                 type: "begin",
                 data: {
                   mode: "planetarium",
@@ -2958,7 +2931,7 @@
                 display: "normal",
               },
               {
-                id: "bmx8zz8yl_z",
+                id: "bmy4fw5by_1y",
                 type: "presentTime",
                 data: {},
                 display: "normal",
@@ -3581,7 +3554,7 @@
                 wrap.prepend(input);
               } else {
                 const value = block.data[field.key];
-                input.value = value === 0 && field.decimalPlaces !== undefined ? value.toFixed(field.decimalPlaces) : (value ?? "");
+                input.value = Number.isInteger(value) && field.decimalPlaces !== undefined ? value.toFixed(field.decimalPlaces) : (value ?? "");
                 wrap.append(input);
               }
               for (const attr of ["min", "max", "step", "maxLength", "placeholder"]) if (field[attr] !== undefined) input[attr] = field[attr];
